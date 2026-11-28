@@ -54,8 +54,9 @@
   les crédits inclus par an (un crédit correspond à un document certifié), les
   sièges et les fonctions, jamais par la preuve. Les dossiers de classement, la
   page de vérification personnalisée, la certification de répertoires, les
-  domaines multiples et l'inscription de détails sur le registre public sont
-  compris dès Business ; le SSO, l'API machine à machine et la co-signature par
+  domaines multiples, l'inscription de détails sur le registre public et les
+  tiers déposants (qui certifient pour l'organisation, sous son domaine
+  prouvé) sont compris dès Business ; le SSO, l'API machine à machine et la co-signature par
   la clé de l'organisation dès Premium ; le cachet électronique réglementé ou
   qualifié dans Infinity. Abonnements dès 1 490 CHF par an, hors TVA ;
   le détail de la tarification sera publié au lancement.
