@@ -85,7 +85,12 @@ exists in French, German, Italian and English.
   third-party depositors (who certify for the organisation, under its proved domain) are
   included from Business; SSO, the machine-to-machine API and co-signature with the
   organisation's own key from Premium; the regulated or qualified electronic seal in
-  Infinity. Subscriptions from CHF 1,490 per year, excluding VAT.
+  Infinity.
+- Prices in CHF, excluding VAT. Subscription per year: Essentiel 1,490 (3,000 credits
+  included), Business 3,900 (10,000 credits), Premium 11,900 (40,000 credits), Infinity
+  from 34,900 (from 150,000 credits). Credit top-up: Essentiel 690 for 1,000 credits,
+  Business 2,490 for 5,000 credits, Premium 3,590 for 10,000 credits, Infinity 13,390
+  for 50,000 credits.
 - Country: Switzerland (designed and operated in Switzerland).
 - Status: in service, in its launch phase. During this phase, access to the portal is
   restricted to certain countries; public verification of a certified document also works
@@ -177,7 +182,12 @@ exists in French, German, Italian and English.
   tiers déposants (qui certifient pour l'organisation, sous son domaine
   prouvé) sont compris dès Business ; le SSO, l'API machine à machine et la co-signature par
   la clé de l'organisation dès Premium ; le cachet électronique réglementé ou
-  qualifié dans Infinity. Abonnements dès 1 490 CHF par an, hors TVA.
+  qualifié dans Infinity.
+- Prix en CHF, hors TVA. Abonnement par an : Essentiel 1 490 (3 000 crédits inclus),
+  Business 3 900 (10 000 crédits), Premium 11 900 (40 000 crédits), Infinity dès 34 900
+  (dès 150 000 crédits). Recharge de crédits : Essentiel 690 pour 1 000 crédits, Business
+  2 490 pour 5 000 crédits, Premium 3 590 pour 10 000 crédits, Infinity 13 390 pour
+  50 000 crédits.
 - Pays : Suisse (conçu et opéré en Suisse)
 - Statut : en service, en phase de lancement. Pendant cette phase, l'accès au portail est
   restreint à certains pays ; la vérification publique d'un document certifié fonctionne
