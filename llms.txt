@@ -1,5 +1,98 @@
 # TrustIDX
 
+> TrustIDX is a Swiss document certification authority. It anchors the cryptographic
+> fingerprint (SHA-256) of documents on two independent public ledgers: Base (an Ethereum
+> layer 2, through the Ethereum Attestation Service) and then Bitcoin (through
+> OpenTimestamps). Authenticity, integrity and timestamp remain verifiable by anyone, free
+> of charge and permanently, with no account and no wallet.
+
+This file is written in English, then in French (« Version française » below). The website
+exists in French, German, Italian and English.
+
+## What TrustIDX does
+
+- Certifies any digital file (PDF, Word, Excel, image, video, audio and others) without
+  conversion: only the fingerprint of the file is used, computed in the browser; the file
+  never leaves the organisation that holds it.
+- Proves provenance: each certification comes from the domain name that the issuing
+  organisation has proved it controls (DNS record or file placed on its website, as in the
+  ACME model).
+- Records each fingerprint on Base (timestamped attestation, provenance) and then on
+  Bitcoin (existence at a date): two separate records, each verifiable on its own.
+- Allows public and permanent verification, including without the TrustIDX servers,
+  through the Ethereum Attestation Service (EAS) on Base and the standard OpenTimestamps
+  tooling.
+
+## How to verify a document certified by TrustIDX
+
+- Open https://app.trustidx.ch/verify and drop the file. The fingerprint is computed in
+  the browser; the file is not uploaded. No account is needed and verification is free.
+- The page answers "Authentic document", with the proved domain it comes from and the date
+  since which it is unchanged, or says that its authenticity is unknown.
+- A revoked document is shown as revoked, with the reason given by the organisation.
+
+## Security: how to recognise a TrustIDX attestation
+
+- TrustIDX does not prevent an intrusion into an organisation's systems. It reduces the
+  incentive for document fraud: a certified document is verified in a few seconds, and an
+  altered version no longer matches.
+- EAS is an open registry: anyone can record an attestation in it, under any schema. Only
+  attestations signed on Base (chainId 8453) by one of the addresses below come from
+  TrustIDX:
+  0xf3511f51b7257602B32f128B48bd8a511d1baBc8
+  0x2d49d9DA2C161e1274F57a8A55a55EC05E07Bd56
+- The same addresses, with the schema identifiers, are published by the application:
+  https://app.trustidx.ch/transparence
+- The signing key is held in a hardware security module and cannot be exported.
+
+## What TrustIDX is not
+
+- Not a crypto project: no token, no wallet, no speculation.
+- TrustIDX does NOT verify the legal identity of organisations: the guarantee covers the
+  proved control of a domain name, never the company name. The TLS certificate of the
+  domain can corroborate that identity; it does not replace it.
+- Not a qualified electronic signature. The evidential value of a certification is
+  assessed freely by the court.
+- The two ledgers do not prove the same thing: Bitcoin attests that a fingerprint existed
+  at a date, never its provenance. Provenance comes from the proved domain, recorded on
+  Base.
+- No document content is published on-chain, and no personal data on TrustIDX's own
+  initiative: the fingerprint (hash), unreadable and non-reversible, is recorded. From the
+  Business subscription, the organisation may add, field by field and permanently, four
+  declared details (name, type, date of last modification, description), under its own
+  responsibility; the signatory is never recorded.
+
+## Energy
+
+- Marginal energy cost, never presented as zero. On Bitcoin, TrustIDX issues no
+  transaction: fingerprints are aggregated (OpenTimestamps) and one shared transaction
+  carries thousands of fingerprints, whatever the volume certified. On Base, which relies
+  on proof-of-stake Ethereum (7.87 GWh per year for the whole network, that is 0.9 MW
+  continuously, Cambridge 2026), Ethereum's consumption divided by the transactions it
+  settles, layer 2 included (L2BEAT 2026), is 0.16 Wh per transaction; one TrustIDX
+  transaction carries up to about thirty documents.
+
+## Information
+
+- Website: https://trustidx.ch/ (FR), https://trustidx.ch/de/, https://trustidx.ch/it/,
+  https://trustidx.ch/en/
+- Public verification: https://app.trustidx.ch/verify
+- Contact: https://trustidx.ch/en/#contact
+- Subscriptions: Essentiel, Business, Premium, Infinity. They differ by the credits
+  included per year (one credit is one certified document), the seats and the features,
+  never by the proof. Classification folders, the customised verification page, folder
+  certification, multiple domains, the recording of details on the public ledger and
+  third-party depositors (who certify for the organisation, under its proved domain) are
+  included from Business; SSO, the machine-to-machine API and co-signature with the
+  organisation's own key from Premium; the regulated or qualified electronic seal in
+  Infinity. Subscriptions from CHF 1,490 per year, excluding VAT.
+- Country: Switzerland (designed and operated in Switzerland).
+- Status: in service, in its launch phase. During this phase, access to the portal is
+  restricted to certain countries; public verification of a certified document also works
+  without TrustIDX, directly on the public ledger.
+
+# Version française
+
 > TrustIDX est une autorité de certification documentaire suisse. Elle ancre l'empreinte
 > cryptographique (SHA-256) de documents sur deux registres publics indépendants : Base
 > (layer 2 d'Ethereum, via Ethereum Attestation Service) puis Bitcoin (via OpenTimestamps).
@@ -19,6 +112,29 @@
 - Permet une vérification publique et permanente, y compris sans les serveurs TrustIDX,
   via Ethereum Attestation Service (EAS) sur Base et l'outillage OpenTimestamps standard.
 
+## Comment vérifier un document certifié par TrustIDX
+
+- Ouvrir https://app.trustidx.ch/verify et y déposer le fichier. L'empreinte est calculée
+  dans le navigateur ; le fichier n'est pas transmis. Aucun compte n'est nécessaire et la
+  vérification est gratuite.
+- La page répond « Document authentique », avec le domaine prouvé dont il provient et la
+  date depuis laquelle il est inchangé, ou indique que son authenticité est inconnue.
+- Un document révoqué est affiché comme tel, avec le motif donné par l'organisation.
+
+## Sécurité : reconnaître une attestation de TrustIDX
+
+- TrustIDX n'empêche pas une intrusion dans les systèmes d'une organisation. Il réduit
+  l'intérêt de la fraude documentaire : un document certifié se vérifie en quelques secondes,
+  et une version modifiée ne correspond plus.
+- EAS est un registre ouvert : chacun peut y inscrire une attestation, sous n'importe quel
+  schéma. Seules les attestations signées sur Base (chainId 8453) par l'une des adresses
+  ci-dessous émanent de TrustIDX :
+  0xf3511f51b7257602B32f128B48bd8a511d1baBc8
+  0x2d49d9DA2C161e1274F57a8A55a55EC05E07Bd56
+- Les mêmes adresses, avec les identifiants de schéma, sont publiées par l'application :
+  https://app.trustidx.ch/transparence
+- La clé de signature est conservée dans un module matériel de sécurité et ne s'exporte pas.
+
 ## Ce que TrustIDX n'est pas
 
 - Pas un projet crypto : aucun token, aucun wallet, aucune spéculation.
@@ -26,6 +142,8 @@
   garantie porte sur le contrôle prouvé d'un nom de domaine, jamais sur la
   raison sociale. Le certificat TLS du domaine peut corroborer cette identité,
   il ne la remplace pas.
+- Pas une signature électronique qualifiée. La valeur probante d'une certification est
+  appréciée librement par le tribunal.
 - Les deux registres ne prouvent pas la même chose : Bitcoin atteste l'existence
   d'une empreinte à une date, jamais la provenance. La provenance vient du
   domaine prouvé, inscrit sur Base.
@@ -49,6 +167,7 @@
 ## Informations
 
 - Site : https://trustidx.ch/ (FR, DE, IT, EN)
+- Vérification publique : https://app.trustidx.ch/verify
 - Contact : https://trustidx.ch/#contact
 - Abonnements : Essentiel, Business, Premium, Infinity. Ils se distinguent par
   les crédits inclus par an (un crédit correspond à un document certifié), les
@@ -58,7 +177,8 @@
   tiers déposants (qui certifient pour l'organisation, sous son domaine
   prouvé) sont compris dès Business ; le SSO, l'API machine à machine et la co-signature par
   la clé de l'organisation dès Premium ; le cachet électronique réglementé ou
-  qualifié dans Infinity. Abonnements dès 1 490 CHF par an, hors TVA ;
-  le détail de la tarification sera publié au lancement.
+  qualifié dans Infinity. Abonnements dès 1 490 CHF par an, hors TVA.
 - Pays : Suisse (conçu et opéré en Suisse)
-- Statut : lancement prochain (pré-inscription à venir)
+- Statut : en service, en phase de lancement. Pendant cette phase, l'accès au portail est
+  restreint à certains pays ; la vérification publique d'un document certifié fonctionne
+  aussi sans TrustIDX, directement sur le registre public.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LwQsl261BGSZOaagxjTa/SlP0UytNkLSx6zQ21dZQew=' 'sha256-pHoTPASJ1fhuudz5lCUm/WJ7ChD8i1ErwHq2Wc61jwo='; style-src 'sha256-6VE9S+OUHbG5jaTPFUHVJQyo9CmKYDnCinYOr4Mfzws=' 'sha256-7UrZwKn9VaNJHgFY1oVQK+4+ydjNR+75ou9K1rl7pms='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LwQsl261BGSZOaagxjTa/SlP0UytNkLSx6zQ21dZQew=' 'sha256-pHoTPASJ1fhuudz5lCUm/WJ7ChD8i1ErwHq2Wc61jwo='; style-src 'sha256-6v2Guleh89NN6fOBfYB2V8t3bcPq/ksq1ADyQ/ZEMlU=' 'sha256-7UrZwKn9VaNJHgFY1oVQK+4+ydjNR+75ou9K1rl7pms='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>TrustIDX · Certificazione di documenti sulla blockchain</title>
 <meta name="description" content="TrustIDX certifica l'autenticità dei Suoi documenti ancorandone l'impronta su due registri pubblici, Base e Bitcoin. Senza token, senza speculazione. Un progetto svizzero.">
 <link rel="alternate" hreflang="fr" href="https://trustidx.ch/">
@@ -383,6 +383,10 @@ document.documentElement.classList.add('js');
   .hashbox h3{color:var(--strong);font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.015em}
   .hashbox p{margin-top:12px;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:var(--measure)}
   .privcards{margin-top:18px}
+  /* Les adresses de signature : en chasse fixe, coupees ou qu'il faut sur un ecran etroit. */
+  .hashbox .sig-adresse{margin-top:10px}
+  .hashbox .sig-adresse code{font-family:var(--font-mono);font-size:14.5px;color:var(--strong);overflow-wrap:anywhere}
+  .hashbox .carte-lien{display:inline-block;margin-top:18px}
 
   /* ---- No speculation : pictogrammes barres ---- */
   .strike{stroke-dasharray:52;stroke-dashoffset:52;transition:stroke-dashoffset 1s var(--ease) .45s}
@@ -678,6 +682,7 @@ document.documentElement.classList.add('js');
     <nav class="navlinks" id="raccourcis" aria-label="Navigazione">
       <a href="#comment" data-i18n="navHow">Come funziona</a>
       <a href="#pourquoi" data-i18n="navWhy">Perché TrustIDX</a>
+      <a href="#securite" data-i18n="navSec">Sicurezza</a>
       <a href="#abonnements" data-i18n="navPlans">Abbonamenti</a>
       <a href="#contact" data-i18n="navContact">Contatto</a>
     </nav>
@@ -824,6 +829,33 @@ document.documentElement.classList.add('js');
         <div class="step reveal"><h3 data-i18n="why3Title">Un servizio svizzero</h3><p data-i18n="why3Text">Progettato e gestito in Svizzera. Applicazione e banca dati ospitate in Svizzera.</p></div>
         <div class="step reveal" data-delay="1"><h3 data-i18n="priv2Title">Il Suo file non ci viene mai trasmesso</h3><p data-i18n="priv2Text">L'impronta viene calcolata direttamente nel Suo browser. Il documento stesso non viene mai caricato: non passa né dai nostri server né dalla blockchain.</p></div>
         <div class="step reveal" data-delay="2"><h3 data-i18n="why2Title">Verificabile con strumenti pubblici</h3><p data-i18n="why2Text">Le iscrizioni restano leggibili con strumenti pubblici e gratuiti, anche se TrustIDX scomparisse.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SÉCURITÉ (D4, §1) =================
+       LES DEUX ADRESSES SONT ÉCRITES EN DUR, ET C'EST VOULU : le site les publie indépendamment de
+       l'application (sa page de transparence, qui les lit de la clé elle-même). Sans rôle
+       (« signature », « secours ») : une bascule D4 échange les rôles, les deux restent légitimes.
+       Toute NOUVELLE clé (runbook de bascule de la clé opérateur) s'ajoute ici avant de signer. -->
+  <section id="securite" aria-labelledby="t-securite">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker" data-i18n="secKicker">Sicurezza</div>
+        <h2 id="t-securite" data-i18n="secTitle">Un documento modificato non resiste a una verifica.</h2>
+        <p class="sub" data-i18n="secSub">Un sistema d'allarme non impedisce l'effrazione, ne riduce l'interesse. TrustIDX agisce allo stesso modo contro la frode documentale: un documento certificato dalla Sua organizzazione si verifica in pochi secondi, e una versione modificata non corrisponde più.</p>
+      </div>
+      <div class="steps whycards">
+        <div class="step reveal"><h3 data-i18n="sec1Title">Il falso si rileva in pochi secondi</h3><p data-i18n="sec1Text">Il destinatario deposita il file ricevuto sulla pagina di verifica pubblica, senza account. Se il file è stato modificato o non è mai stato certificato, la pagina indica che la sua autenticità è sconosciuta. Altrimenti mostra il dominio provato da cui proviene.</p></div>
+        <div class="step reveal" data-delay="1"><h3 data-i18n="sec2Title">Certificare tutto e annunciarlo</h3><p data-i18n="sec2Text">La dissuasione dipende dall'abitudine. Quando tutti i Suoi documenti di uno stesso tipo sono certificati e i Suoi destinatari lo sanno, un documento che non si verifica diventa sospetto.</p></div>
+        <div class="step reveal" data-delay="2"><h3 data-i18n="sec3Title">Una chiave di firma che non si esporta</h3><p data-i18n="sec3Text">Ogni iscrizione è firmata con una chiave custodita in un modulo di sicurezza hardware, dal quale non può essere estratta. I Suoi documenti non ci vengono mai trasmessi.</p></div>
+      </div>
+      <div class="hashbox reveal">
+        <h3 data-i18n="secIdTitle">Gli indirizzi di firma di TrustIDX</h3>
+        <p data-i18n="secIdText">Il registro è pubblico: chiunque può iscrivervi un'attestazione. Solo quelle firmate su Base da uno degli indirizzi qui sotto provengono da TrustIDX.</p>
+        <p class="sig-adresse"><code>0xf3511f51b7257602B32f128B48bd8a511d1baBc8</code></p>
+        <p class="sig-adresse"><code>0x2d49d9DA2C161e1274F57a8A55a55EC05E07Bd56</code></p>
+        <a class="carte-lien" href="https://app.trustidx.ch/transparence" data-i18n="secIdLink">La nostra identità sui registri pubblici</a>
       </div>
     </div>
   </section>
